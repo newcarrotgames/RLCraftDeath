@@ -46,6 +46,7 @@ dependencies {
     implementation fg.deobf('curse.maven:CopygirlBackpack-257572:2800372')
     implementation fg.deobf('curse.maven:LycanitesMobs-224770:3649418')
     implementation fg.deobf('curse.maven:VariedCommodities-257777:3604292')
+	implementation fg.deobf('curse.maven:TrinketsAndBaubles-279900:5717039')
     atDependencies fg.deobf('curse.maven:Waystones-245755:2859589')
 }
 

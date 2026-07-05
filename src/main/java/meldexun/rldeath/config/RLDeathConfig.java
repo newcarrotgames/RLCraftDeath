@@ -19,6 +19,7 @@ public class RLDeathConfig {
 		public boolean resetClaimIt = true;
 		public boolean resetCopygirlsWearableBackpacks = true;
 		public boolean resetLycanitesMobs = true;
+		public boolean resetTrinketsAndBaubles = true;
 		public boolean resetWaystones = true;
 
 	}

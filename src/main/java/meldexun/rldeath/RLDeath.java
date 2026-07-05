@@ -8,6 +8,7 @@ import meldexun.rldeath.integration.CallableHorses;
 import meldexun.rldeath.integration.ClaimIt;
 import meldexun.rldeath.integration.CopygirlsWearableBackpacks;
 import meldexun.rldeath.integration.LycanitesMobs;
+import meldexun.rldeath.integration.TrinketsAndBaubles;
 import meldexun.rldeath.integration.VariedCommodities;
 import meldexun.rldeath.integration.Waystones;
 import net.minecraft.entity.player.EntityPlayer;
@@ -42,6 +43,7 @@ public class RLDeath {
 	private static boolean callableHorsesLoaded;
 	private static boolean copygilsWearableBackpacksLoaded;
 	private static boolean variedCommoditiesLoaded;
+	private static boolean trinketsAndBaublesLoaded;
 
 	@EventHandler
 	public void onFMLPostInitializationEvent(FMLPostInitializationEvent event) {
@@ -51,6 +53,7 @@ public class RLDeath {
 		lycanitesMobsLoaded = Loader.isModLoaded("lycanitesmobs");
 		variedCommoditiesLoaded = Loader.isModLoaded("variedcommodities");
 		waystonesLoaded = Loader.isModLoaded("waystones");
+		trinketsAndBaublesLoaded = Loader.isModLoaded("xat");
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
@@ -74,6 +77,8 @@ public class RLDeath {
 			LycanitesMobs.resetLycanitesMobs(player);
 		if (waystonesLoaded && RLDeathConfig.integration.resetWaystones)
 			Waystones.resetWaystones(player);
+		if (trinketsAndBaublesLoaded && RLDeathConfig.integration.resetTrinketsAndBaubles)
+			TrinketsAndBaubles.resetTransformation(player);
 
 		if (variedCommoditiesLoaded && RLDeathConfig.integration.placeVariedCommoditiesTomb)
 			VariedCommodities.placeVariedCommoditiesTombstone(player, event.getSource());
