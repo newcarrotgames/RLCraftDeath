@@ -19,8 +19,6 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 configurations {
     includedDependencies
     implementation.extendsFrom(includedDependencies)
-    atDependencies
-    implementation.extendsFrom(atDependencies)
 }
 
 repositories {
@@ -46,18 +44,17 @@ dependencies {
     implementation fg.deobf('curse.maven:CopygirlBackpack-257572:2800372')
     implementation fg.deobf('curse.maven:LycanitesMobs-224770:3649418')
     implementation fg.deobf('curse.maven:VariedCommodities-257777:3604292')
-	implementation fg.deobf('curse.maven:TrinketsAndBaubles-279900:5717039')
-    atDependencies fg.deobf('curse.maven:Waystones-245755:2859589')
+    implementation fg.deobf('curse.maven:TrinketsAndBaubles-279900:5717039')
+    implementation fg.deobf('curse.maven:Waystones-245755:2859589')
 }
 
 minecraft {
     mappings channel: "${mappings_channel}", version: "${mappings_version}"
 
-    def atDepFileTree = files(configurations.atDependencies.collect { zipTree(it) }).getAsFileTree()
-    accessTransformer = files(
-        'src/main/resources/META-INF/accesstransformer.cfg',
-        atDepFileTree.matching { include 'META-INF/waystones_at.cfg' }
-    )
+    // Extracted copy of META-INF/waystones_at.cfg from the Waystones jar. Unzipping
+    // the dependency at configuration time (as the original build did) resolves the
+    // configuration too early and breaks newer ForgeGradle 5.1 releases.
+    accessTransformer = file('at/waystones_at.cfg')
 
     runs {
         client {
